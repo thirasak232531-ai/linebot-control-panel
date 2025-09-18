@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE Bot Control Panel Pro - ระบบควบคุม LINE Bot แบบครบวงจร</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fab fa-line"></i> LINE Bot Control Panel Pro
+            </a>
+            <div class="navbar-text text-white ms-auto">
+                <span id="connection-status" class="badge bg-danger">🔴 ไม่ได้เชื่อมต่อ</span>
+                <span id="last-update" class="small ms-2">อัปเดตล่าสุด: ไม่เคย</span>
+                <div class="dropdown ms-3">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user"></i> <span id="currentUser">User</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#" onclick="showProfile()"><i class="fas fa-user-circle"></i> โปรไฟล์</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="testAllSystems()"><i class="fas fa-cogs"></i> ทดสอบระบบ</a></li>
+                        <li><a class="dropdown-item" href="test-system.html" target="_blank"><i class="fas fa-external-link-alt"></i> หน้าทดสอบระบบ</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 80px;">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2">
+                            <h6 class="sidebar-heading text-muted">🚀 เริ่มต้นใช้งาน</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#setup" data-section="setup">
+                                <i class="fas fa-cog"></i> ตั้งค่าเบื้องต้น
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#webhook" data-section="webhook">
+                                <i class="fas fa-link"></i> จัดการ Webhook
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">💬 ส่งข้อความ</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#messages" data-section="messages">
+                                <i class="fas fa-comments"></i> ข้อความทั่วไป
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#flex" data-section="flex">
+                                <i class="fas fa-magic"></i> Flex Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#templates" data-section="templates">
+                                <i class="fas fa-th-large"></i> Template Messages
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">🎨 อินเทอร์เฟซ</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#richmenu" data-section="richmenu">
+                                <i class="fas fa-bars"></i> Rich Menu
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#per-user-richmenu" data-section="per-user-richmenu">
+                                <i class="fas fa-user-cog"></i> Rich Menu ส่วนบุคคล
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#richmenu-alias" data-section="richmenu-alias">
+                                <i class="fas fa-tags"></i> Rich Menu Alias
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">👥 จัดการกลุ่ม</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#audience" data-section="audience">
+                                <i class="fas fa-users"></i> กลุ่มเป้าหมาย
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#groups" data-section="groups">
+                                <i class="fas fa-user-friends"></i> กลุ่มแชท
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#users" data-section="users">
+                                <i class="fas fa-user"></i> จัดการผู้ใช้
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">🎁 สิทธิพิเศษ</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#coupons" data-section="coupons">
+                                <i class="fas fa-ticket-alt"></i> คูปอง
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#membership" data-section="membership">
+                                <i class="fas fa-crown"></i> สมาชิกพิเศษ
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">📊 วิเคราะห์</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#insights" data-section="insights">
+                                <i class="fas fa-chart-bar"></i> สถิติและวิเคราะห์
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2 mt-3">
+                            <h6 class="sidebar-heading text-muted">🔧 ขั้นสูง</h6>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#account-link" data-section="account-link">
+                                <i class="fas fa-link"></i> Account Link
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#advanced" data-section="advanced">
+                                <i class="fas fa-tools"></i> เครื่องมือขั้นสูง
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Setup Section -->
+                <section id="setup" class="content-section">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-cog text-primary"></i> ตั้งค่าเบื้องต้น</h1>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>เริ่มต้นใช้งาน:</strong> กรอกข้อมูล Channel Access Token และ Channel Secret เพื่อเชื่อมต่อกับ LINE Bot ของคุณ
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-key"></i> ข้อมูลการเชื่อมต่อ</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="channelAccessToken" class="form-label">
+                                            <strong>Channel Access Token</strong>
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="channelAccessToken" 
+                                                   placeholder="ใส่ Channel Access Token ของคุณ">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('channelAccessToken')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="form-text">
+                                            หา Token ได้จาก <a href="https://developers.line.biz/console/" target="_blank">LINE Developers Console</a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="channelSecret" class="form-label">
+                                            <strong>Channel Secret</strong>
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="channelSecret" 
+                                                   placeholder="ใส่ Channel Secret ของคุณ">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('channelSecret')">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="channelId" class="form-label">
+                                            <strong>Channel ID</strong> <span class="text-muted">(ไม่บังคับ)</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="channelId" 
+                                               placeholder="Channel ID ของคุณ">
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex">
+                                        <button type="button" class="btn btn-success" onclick="saveConfiguration()">
+                                            <i class="fas fa-save"></i> บันทึกการตั้งค่า
+                                        </button>
+                                        <button type="button" class="btn btn-info" onclick="testConnection()">
+                                            <i class="fas fa-wifi"></i> ทดสอบการเชื่อมต่อ
+                                        </button>
+                                        <button type="button" class="btn btn-warning" onclick="getBotInfo()">
+                                            <i class="fas fa-robot"></i> ข้อมูล Bot
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-question-circle"></i> วิธีใช้งาน</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ol class="small">
+                                        <li>เข้าไปที่ <a href="https://developers.line.biz/console/" target="_blank">LINE Developers Console</a></li>
+                                        <li>เลือก Channel ของคุณ</li>
+                                        <li>คัดลอก Channel Access Token</li>
+                                        <li>คัดลอก Channel Secret</li>
+                                        <li>นำมาใส่ในช่องด้านซ้าย</li>
+                                        <li>กดบันทึกการตั้งค่า</li>
+                                    </ol>
+                                    
+                                    <div class="alert alert-warning alert-sm mt-3">
+                                        <small><i class="fas fa-shield-alt"></i> ข้อมูลจะเก็บไว้ในเครื่องคุณเท่านั้น</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Webhook Management Section -->
+                <section id="webhook" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-link text-info"></i> จัดการ Webhook</h1>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Webhook:</strong> เป็น URL ที่ LINE จะส่งข้อมูลเมื่อมีผู้ใช้โต้ตอบกับ Bot ของคุณ
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-cog"></i> ตั้งค่า Webhook URL</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="webhookUrl" class="form-label">Webhook URL</label>
+                                        <input type="url" class="form-control" id="webhookUrl" 
+                                               placeholder="https://your-domain.com/webhook">
+                                        <div class="form-text">URL ที่จะรับ webhook events จาก LINE Platform</div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-primary" onclick="setWebhookUrl()">
+                                            <i class="fas fa-save"></i> ตั้งค่า Webhook URL
+                                        </button>
+                                        <button type="button" class="btn btn-info" onclick="getWebhookInfo()">
+                                            <i class="fas fa-info"></i> ดูข้อมูล Webhook
+                                        </button>
+                                        <button type="button" class="btn btn-warning" onclick="testWebhookEndpoint()">
+                                            <i class="fas fa-flask"></i> ทดสอบ Webhook
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-play"></i> ทดสอบ Webhook Event</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="webhookEventType" class="form-label">ประเภท Event</label>
+                                        <select class="form-select" id="webhookEventType" onchange="loadWebhookExample()">
+                                            <option value="message">Message Event - ข้อความจากผู้ใช้</option>
+                                            <option value="follow">Follow Event - มีคนติดตาม</option>
+                                            <option value="unfollow">Unfollow Event - มีคนเลิกติดตาม</option>
+                                            <option value="join">Join Event - Bot เข้ากลุ่ม</option>
+                                            <option value="leave">Leave Event - Bot ออกกลุ่ม</option>
+                                            <option value="postback">Postback Event - กดปุ่ม</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="testEventJson" class="form-label">Test Event JSON</label>
+                                        <textarea class="form-control" id="testEventJson" rows="6" 
+                                                  placeholder="JSON ของ webhook event จะแสดงที่นี่"></textarea>
+                                    </div>
+                                    
+                                    <button type="button" class="btn btn-success" onclick="testWebhookEvent()">
+                                        <i class="fas fa-play"></i> ทดสอบ Event
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section id="messages" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-comments text-primary"></i> ส่งข้อความ</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="nav nav-tabs" id="messageTab">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#push-message">Push Message</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#reply-message">Reply Message</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#multicast-message">Multicast</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#broadcast-message">Broadcast</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#narrowcast-message">Narrowcast</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content mt-3">
+                                <!-- Push Message -->
+                                <div class="tab-pane active" id="push-message">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5><i class="fas fa-paper-plane"></i> ส่งข้อความ Push (ส่งตรงไปยังผู้ใช้)</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="pushUserId" class="form-label">User ID ผู้รับ</label>
+                                                        <input type="text" class="form-control" id="pushUserId" 
+                                                               placeholder="User ID ของผู้รับข้อความ">
+                                                        <div class="form-text">หา User ID ได้จากการดู event log</div>
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="pushMessageType" class="form-label">ประเภทข้อความ</label>
+                                                        <select class="form-select" id="pushMessageType" onchange="changePushMessageType()">
+                                                            <option value="text">ข้อความธรรมดา</option>
+                                                            <option value="image">รูปภาพ</option>
+                                                            <option value="video">วิดีโอ</option>
+                                                            <option value="audio">เสียง</option>
+                                                            <option value="location">ตำแหน่ง</option>
+                                                            <option value="sticker">สติกเกอร์</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-md-6">
+                                                    <!-- Text Message Fields -->
+                                                    <div id="push-text-fields">
+                                                        <div class="mb-3">
+                                                            <label for="pushMessageText" class="form-label">ข้อความ</label>
+                                                            <textarea class="form-control" id="pushMessageText" rows="3" 
+                                                                      placeholder="พิมพ์ข้อความที่ต้องการส่ง..."></textarea>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- Image Message Fields -->
+                                                    <div id="push-image-fields" style="display: none;">
+                                                        <div class="mb-3">
+                                                            <label for="pushOriginalContentUrl" class="form-label">URL รูปภาพต้นฉบับ</label>
+                                                            <input type="url" class="form-control" id="pushOriginalContentUrl" 
+                                                                   placeholder="https://example.com/image.jpg">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="pushPreviewImageUrl" class="form-label">URL รูปภาพ Preview</label>
+                                                            <input type="url" class="form-control" id="pushPreviewImageUrl" 
+                                                                   placeholder="https://example.com/preview.jpg">
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- Other message type fields can be added here -->
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-grid gap-2 d-md-flex">
+                                                <button type="button" class="btn btn-primary" onclick="sendPushMessage()">
+                                                    <i class="fas fa-paper-plane"></i> ส่งข้อความ
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="validatePushMessage()">
+                                                    <i class="fas fa-check"></i> ตรวจสอบข้อความ
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Other message tabs will be implemented similarly -->
+                                <div class="tab-pane" id="reply-message">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Reply Message ใช้สำหรับตอบกลับข้อความที่ผู้ใช้ส่งมา โดยใช้ Reply Token
+                                    </div>
+                                    <!-- Reply message form will be here -->
+                                </div>
+                                
+                                <!-- Additional tabs for multicast, broadcast, narrowcast -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Flex Messages Section -->
+                <section id="flex" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-magic text-purple"></i> Flex Messages</h1>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Flex Messages:</strong> สร้างข้อความที่มีรูปแบบซับซ้อนและสวยงาม ใช้ JSON สำหรับกำหนดเลย์เอาต์
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-code"></i> สร้าง Flex Message</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="flexRecipientId" class="form-label">User ID ผู้รับ</label>
+                                        <input type="text" class="form-control" id="flexRecipientId" 
+                                               placeholder="User ID ของผู้รับ">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="flexJson" class="form-label">Flex Message JSON</label>
+                                        <textarea class="form-control" id="flexJson" rows="15" 
+                                                  placeholder="วาง Flex Message JSON ที่นี่..."></textarea>
+                                        <div class="form-text">
+                                            <a href="https://developers.line.biz/flex-simulator/" target="_blank" class="btn btn-outline-info btn-sm">
+                                                <i class="fas fa-external-link-alt"></i> เปิด Flex Message Simulator
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2 d-md-flex">
+                                        <button type="button" class="btn btn-primary" onclick="sendFlexMessage()">
+                                            <i class="fas fa-paper-plane"></i> ส่ง Flex Message
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="validateFlexMessage()">
+                                            <i class="fas fa-check"></i> ตรวจสอบ JSON
+                                        </button>
+                                        <button type="button" class="btn btn-info" onclick="loadFlexExample()">
+                                            <i class="fas fa-eye"></i> ดูตัวอย่าง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-lightbulb"></i> ตัวอย่าง Flex Messages</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">เลือกตัวอย่าง</label>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-outline-primary btn-sm" onclick="loadFlexExample('product')">
+                                                🛍️ Product Card
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="loadFlexExample('restaurant')">
+                                                🍕 Restaurant Menu
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="loadFlexExample('news')">
+                                                📰 News Article
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="loadFlexExample('receipt')">
+                                                🧾 Receipt
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="loadFlexExample('event')">
+                                                🎉 Event Invitation
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="alert alert-warning">
+                                        <small><i class="fas fa-info-circle"></i> 
+                                        คลิกปุ่มตัวอย่างเพื่อโหลด JSON ลงในช่องด้านซ้าย</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rich Menu Section -->
+                <section id="richmenu" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-bars text-warning"></i> Rich Menu</h1>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Rich Menu:</strong> เมนูที่แสดงในหน้าแชทของ LINE Bot ช่วยให้ผู้ใช้เข้าถึงฟีเจอร์ต่างๆ ได้ง่าย
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="nav nav-tabs" id="richMenuTab">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#create-richmenu">สร้าง Rich Menu</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#manage-richmenu">จัดการ Rich Menu</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#richmenu-images">อัปโหลดรูปภาพ</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content mt-3">
+                                <!-- Create Rich Menu -->
+                                <div class="tab-pane active" id="create-richmenu">
+                                    <div class="row">
+                                        <div class="col-lg-8">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5><i class="fas fa-plus"></i> สร้าง Rich Menu ใหม่</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="richMenuName" class="form-label">ชื่อ Rich Menu</label>
+                                                        <input type="text" class="form-control" id="richMenuName" 
+                                                               placeholder="ชื่อ Rich Menu">
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="richMenuChatBarText" class="form-label">ข้อความบน Chat Bar</label>
+                                                        <input type="text" class="form-control" id="richMenuChatBarText" 
+                                                               placeholder="ข้อความที่แสดงบน chat bar">
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="richMenuSize" class="form-label">ขนาด Rich Menu</label>
+                                                        <select class="form-select" id="richMenuSize">
+                                                            <option value="full">Full (2500x1686px)</option>
+                                                            <option value="half">Half (2500x843px)</option>
+                                                        </select>
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="richMenuJson" class="form-label">Rich Menu JSON</label>
+                                                        <textarea class="form-control" id="richMenuJson" rows="10" 
+                                                                  placeholder="Rich Menu JSON จะสร้างอัตโนมัติ หรือคุณสามารถแก้ไขเองได้"></textarea>
+                                                    </div>
+                                                    
+                                                    <div class="d-grid gap-2 d-md-flex">
+                                                        <button type="button" class="btn btn-primary" onclick="createRichMenu()">
+                                                            <i class="fas fa-plus"></i> สร้าง Rich Menu
+                                                        </button>
+                                                        <button type="button" class="btn btn-secondary" onclick="generateRichMenuJson()">
+                                                            <i class="fas fa-cogs"></i> สร้าง JSON
+                                                        </button>
+                                                        <button type="button" class="btn btn-info" onclick="validateRichMenu()">
+                                                            <i class="fas fa-check"></i> ตรวจสอบ
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-4">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6><i class="fas fa-info"></i> คำแนะนำ</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <ul class="small">
+                                                        <li>Rich Menu แสดงที่ด้านล่างของหน้าแชท</li>
+                                                        <li>สามารถมีได้สูงสุด 30 Rich Menu ต่อ Bot</li>
+                                                        <li>รองรับ JPEG และ PNG เท่านั้น</li>
+                                                        <li>ขนาดไฟล์ไม่เกิน 1MB</li>
+                                                        <li>แนะนำให้ใช้ขนาด Full สำหรับเมนูหลัก</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Manage Rich Menu -->
+                                <div class="tab-pane" id="manage-richmenu">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5><i class="fas fa-list"></i> จัดการ Rich Menu</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <button type="button" class="btn btn-info w-100 mb-3" onclick="getRichMenus()">
+                                                        <i class="fas fa-list"></i> ดูรายการ Rich Menu ทั้งหมด
+                                                    </button>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <button type="button" class="btn btn-warning w-100 mb-3" onclick="getDefaultRichMenu()">
+                                                        <i class="fas fa-star"></i> ดู Rich Menu เริ่มต้น
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="richMenuIdToManage" class="form-label">Rich Menu ID</label>
+                                                <input type="text" class="form-control" id="richMenuIdToManage" 
+                                                       placeholder="Rich Menu ID ที่ต้องการจัดการ">
+                                            </div>
+                                            
+                                            <div class="d-grid gap-2 d-md-flex">
+                                                <button type="button" class="btn btn-success" onclick="setDefaultRichMenu()">
+                                                    <i class="fas fa-star"></i> ตั้งเป็นเริ่มต้น
+                                                </button>
+                                                <button type="button" class="btn btn-info" onclick="getRichMenuById()">
+                                                    <i class="fas fa-eye"></i> ดูข้อมูล
+                                                </button>
+                                                <button type="button" class="btn btn-danger" onclick="deleteRichMenu()">
+                                                    <i class="fas fa-trash"></i> ลบ
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Coupons Section -->
+                <section id="coupons" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-ticket-alt text-danger"></i> คูปอง</h1>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Coupon API:</strong> สร้างและจัดการคูปองส่วนลดสำหรับผู้ใช้ LINE Bot ของคุณ
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="nav nav-tabs" id="couponTab">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#create-coupon">สร้างคูปอง</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#manage-coupons">จัดการคูปอง</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#send-coupon">ส่งคูปอง</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content mt-3">
+                                <!-- Create Coupon -->
+                                <div class="tab-pane active" id="create-coupon">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5><i class="fas fa-plus"></i> สร้างคูปองใหม่</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="couponTitle" class="form-label">ชื่อคูปอง</label>
+                                                        <input type="text" class="form-control" id="couponTitle" 
+                                                               placeholder="เช่น ส่วนลด 50%">
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="couponDescription" class="form-label">รายละเอียด</label>
+                                                        <textarea class="form-control" id="couponDescription" rows="3" 
+                                                                  placeholder="รายละเอียดของคูปอง"></textarea>
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="couponType" class="form-label">ประเภทคูปอง</label>
+                                                        <select class="form-select" id="couponType">
+                                                            <option value="discount">ส่วนลด</option>
+                                                            <option value="freebie">ของแถม</option>
+                                                            <option value="cashback">เงินคืน</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="couponValue" class="form-label">มูลค่า/เปอร์เซ็นต์</label>
+                                                        <input type="number" class="form-control" id="couponValue" 
+                                                               placeholder="เช่น 50 หรือ 100">
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="couponExpiry" class="form-label">วันหมดอายุ</label>
+                                                        <input type="datetime-local" class="form-control" id="couponExpiry">
+                                                    </div>
+                                                    
+                                                    <div class="mb-3">
+                                                        <label for="couponLimit" class="form-label">จำนวนที่จำกัด</label>
+                                                        <input type="number" class="form-control" id="couponLimit" 
+                                                               placeholder="จำนวนคูปองทั้งหมด">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <button type="button" class="btn btn-primary" onclick="createCoupon()">
+                                                <i class="fas fa-plus"></i> สร้างคูปอง
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="users" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-user text-info"></i> จัดการผู้ใช้</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-search"></i> ค้นหาข้อมูลผู้ใช้</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="profileUserId" class="form-label">User ID</label>
+                                        <input type="text" class="form-control" id="profileUserId" 
+                                               placeholder="User ID ที่ต้องการดูข้อมูล">
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-primary" onclick="getUserProfile()">
+                                            <i class="fas fa-search"></i> ดูข้อมูลผู้ใช้
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-users"></i> รายการผู้ติดตาม</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted">ดูรายการผู้ที่ติดตาม LINE Bot ของคุณ</p>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-info" onclick="getFollowerIds()">
+                                            <i class="fas fa-list"></i> ดูรายการผู้ติดตาม
+                                        </button>
+                                        <button type="button" class="btn btn-warning" onclick="getFollowerCount()">
+                                            <i class="fas fa-calculator"></i> นับจำนวนผู้ติดตาม
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Insights Section -->
+                <section id="insights" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-chart-bar text-success"></i> สถิติและวิเคราะห์</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="quotaNumber">-</div>
+                                    <div class="stat-label">โควต้าข้อความ</div>
+                                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="getQuota()">
+                                        <i class="fas fa-refresh"></i> อัปเดต
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="consumptionNumber">-</div>
+                                    <div class="stat-label">ข้อความที่ส่งแล้ว</div>
+                                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="getConsumption()">
+                                        <i class="fas fa-refresh"></i> อัปเดต
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="followersNumber">-</div>
+                                    <div class="stat-label">ผู้ติดตาม</div>
+                                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="getFollowersInsight()">
+                                        <i class="fas fa-refresh"></i> อัปเดต
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="deliveryNumber">-</div>
+                                    <div class="stat-label">ข้อความที่ส่งวันนี้</div>
+                                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="getDeliveryInsight()">
+                                        <i class="fas fa-refresh"></i> อัปเดต
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-line"></i> สถิติการใช้งาน</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="insightDate" class="form-label">เลือกวันที่</label>
+                                        <input type="date" class="form-control" id="insightDate" 
+                                               value="">
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-primary" onclick="getMessageDelivery()">
+                                            <i class="fas fa-paper-plane"></i> สถิติการส่งข้อความ
+                                        </button>
+                                        <button type="button" class="btn btn-info" onclick="getDemographic()">
+                                            <i class="fas fa-users"></i> ข้อมูลประชากร
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-pie"></i> การวิเคราะห์เชิงลึก</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="requestId" class="form-label">Request ID</label>
+                                        <input type="text" class="form-control" id="requestId" 
+                                               placeholder="Request ID สำหรับวิเคราะห์">
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-warning" onclick="getUserInteraction()">
+                                            <i class="fas fa-mouse-pointer"></i> การโต้ตอบผู้ใช้
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="getStatisticsPerUnit()">
+                                            <i class="fas fa-chart-bar"></i> สถิติต่อหน่วย
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Section -->
+                <section id="advanced" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-tools text-dark"></i> เครื่องมือขั้นสูง</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-key"></i> จัดการ Token</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-primary" onclick="verifyToken()">
+                                            <i class="fas fa-check"></i> ตรวจสอบ Token
+                                        </button>
+                                        <button type="button" class="btn btn-warning" onclick="getTokenInfo()">
+                                            <i class="fas fa-info"></i> ข้อมูล Token
+                                        </button>
+                                        <button type="button" class="btn btn-danger" onclick="revokeToken()">
+                                            <i class="fas fa-times"></i> ยกเลิก Token
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-download"></i> Export/Import</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-success" onclick="exportConfiguration()">
+                                            <i class="fas fa-download"></i> Export การตั้งค่า
+                                        </button>
+                                        <button type="button" class="btn btn-info" onclick="importConfiguration()">
+                                            <i class="fas fa-upload"></i> Import การตั้งค่า
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="resetConfiguration()">
+                                            <i class="fas fa-undo"></i> รีเซ็ตการตั้งค่า
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-code"></i> API Testing Ground</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="apiMethod" class="form-label">HTTP Method</label>
+                                            <select class="form-select" id="apiMethod">
+                                                <option value="GET">GET</option>
+                                                <option value="POST">POST</option>
+                                                <option value="PUT">PUT</option>
+                                                <option value="DELETE">DELETE</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="mb-3">
+                                            <label for="apiEndpoint" class="form-label">API Endpoint</label>
+                                            <input type="text" class="form-control" id="apiEndpoint" 
+                                                   placeholder="/v2/bot/info">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="apiBody" class="form-label">Request Body (JSON)</label>
+                                    <textarea class="form-control" id="apiBody" rows="5" 
+                                              placeholder="{}"></textarea>
+                                </div>
+                                
+                                <button type="button" class="btn btn-primary" onclick="testCustomAPI()">
+                                    <i class="fas fa-play"></i> ทดสอบ API
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Audience Management Section -->
+                <section id="audience" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-users text-primary"></i> กลุ่มเป้าหมาย</h1>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Audience Management:</strong> สร้างและจัดการกลุ่มเป้าหมายสำหรับส่ง Narrowcast Messages
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-plus"></i> สร้างกลุ่มเป้าหมาย</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="audienceName" class="form-label">ชื่อกลุ่มเป้าหมาย</label>
+                                <input type="text" class="form-control" id="audienceName" 
+                                       placeholder="เช่น ลูกค้า VIP">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="createUploadAudience()">
+                                <i class="fas fa-plus"></i> สร้างกลุ่มเป้าหมาย
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Groups Management Section -->
+                <section id="groups" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-user-friends text-warning"></i> กลุ่มแชท</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-info-circle"></i> ข้อมูลกลุ่มแชท</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="groupId" class="form-label">Group ID</label>
+                                <input type="text" class="form-control" id="groupId" 
+                                       placeholder="Group ID ที่ต้องการดูข้อมูล">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="getGroupSummary()">
+                                <i class="fas fa-info"></i> ดูข้อมูลกลุ่ม
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Membership Section -->
+                <section id="membership" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-crown text-warning"></i> สมาชิกพิเศษ</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-list"></i> แผนสมาชิกพิเศษ</h5>
+                        </div>
+                        <div class="card-body">
+                            <button type="button" class="btn btn-primary" onclick="getMembershipPlans()">
+                                <i class="fas fa-crown"></i> ดูแผนสมาชิกทั้งหมด
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Account Link Section -->
+                <section id="account-link" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-link text-success"></i> Account Link</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-link"></i> เชื่อมต่อบัญชี</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i> 
+                                Account Link ต้องการการตั้งค่าเพิ่มเติมในเว็บไซต์ของคุณ
+                            </div>
+                            <div class="mb-3">
+                                <label for="linkUserId" class="form-label">User ID</label>
+                                <input type="text" class="form-control" id="linkUserId" 
+                                       placeholder="User ID ที่ต้องการเชื่อมต่อ">
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="linkAccount()">
+                                <i class="fas fa-link"></i> เชื่อมต่อบัญชี
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Per-user Rich Menu Section -->
+                <section id="per-user-richmenu" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-user-cog text-info"></i> Rich Menu ส่วนบุคคล</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-user-plus"></i> กำหนด Rich Menu ให้ผู้ใช้</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="perUserUserId" class="form-label">User ID</label>
+                                <input type="text" class="form-control" id="perUserUserId" 
+                                       placeholder="User ID ที่ต้องการกำหนด Rich Menu">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="linkRichMenuToUser()">
+                                <i class="fas fa-link"></i> กำหนด Rich Menu
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rich Menu Alias Section -->
+                <section id="richmenu-alias" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2"><i class="fas fa-tags text-secondary"></i> Rich Menu Alias</h1>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-plus"></i> สร้าง Rich Menu Alias</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="aliasId" class="form-label">Alias ID</label>
+                                <input type="text" class="form-control" id="aliasId" 
+                                       placeholder="ชื่อ alias เช่น main-menu">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="createRichMenuAlias()">
+                                <i class="fas fa-plus"></i> สร้าง Alias
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+            </main>
+        </div>
+    </div>
+
+    <!-- Response Modal -->
+    <div class="modal fade" id="responseModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">ผลลัพธ์</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="responseContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">กำลังประมวลผล...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
